@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "venice",
+  "version": "${version}",
+  "name": "Venice Client",
+  "description": "Venice Client 1.2.0 - Fabric client mod for Minecraft 26.3.",
+  "authors": [
+    "Venice"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.venice.client.VeniceClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
