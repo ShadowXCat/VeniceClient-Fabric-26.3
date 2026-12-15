@@ -3,12 +3,13 @@ package dev.venice.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.network.chat.Component;
-import net.minecraft.ChatFormatting;
 import org.lwjgl.glfw.GLFW;
 
+/**
+ * Minimal client entry point for Venice Client.
+ * Right Shift toggles the client-menu state. The visual menu is not implemented yet.
+ */
 public final class VeniceClient implements ClientModInitializer {
     private static KeyMapping menuKey;
     private static boolean menuOpen;
@@ -24,19 +25,8 @@ public final class VeniceClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.consumeClick()) {
                 menuOpen = !menuOpen;
-                sendStatus(client);
             }
         });
-    }
-
-    private static void sendStatus(Minecraft client) {
-        if (client.player == null) return;
-
-        Component message = Component.literal("[Venice] ")
-                .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)
-                .append(Component.literal(menuOpen ? "Меню клиента включено" : "Меню клиента выключено")
-                        .withStyle(ChatFormatting.GRAY));
-        client.player.displayClientMessage(message, false);
     }
 
     public static boolean isMenuOpen() {
